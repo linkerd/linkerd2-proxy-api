@@ -1,9 +1,14 @@
+# Dependabot runs on Mondays and Thursdays. Updates are grouped to reduce the
+# number of individual PRs; major cargo and Go updates outside a named group
+# still get their own PRs.
 version: 2
 updates:
   - package-ecosystem: cargo
     directory: /
     schedule:
-      interval: daily
+      interval: "cron"
+      cronjob: "0 3 * * 1,4"
+      timezone: "Etc/UTC"
     groups:
       futures:
         patterns:
@@ -29,13 +34,31 @@ updates:
       tracing:
         patterns:
           - "tracing*"
+      # Must stay last: a dependency joins the first group it matches.
+      cargo-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: gomod
     directory: /
     schedule:
-      interval: daily
+      interval: "cron"
+      cronjob: "0 3 * * 1,4"
+      timezone: "Etc/UTC"
+    groups:
+      gomod-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: daily
+      interval: "cron"
+      cronjob: "0 3 * * 1,4"
+      timezone: "Etc/UTC"
+    groups:
+      actions:
+        patterns:
+          - "*"
