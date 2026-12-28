@@ -27,9 +27,9 @@ that changes generated output must include the regenerated files.
 - **Rust MSRV.** `Cargo.toml` sets `rust-version = "1.90"`. A dependency
   that raises its minimum Rust version above that is breaking.
 - **Go gRPC and protobuf.** `google.golang.org/grpc`,
-  `google.golang.org/protobuf`, `github.com/golang/protobuf`, and the
+  `google.golang.org/protobuf`, `google.golang.org/protobuf`, and the
   generators `google.golang.org/grpc/cmd/protoc-gen-go-grpc` and
-  `github.com/golang/protobuf/protoc-gen-go` (pinned through `tools.go`)
+  `google.golang.org/protobuf/protoc-gen-go` (pinned through `tools.go`)
   produce and back the code in `go/`. A generator bump changes generated
   files and the `versions:` header in `go/**/*_grpc.pb.go`; a runtime bump
   can raise the minimum runtime the generated code requires. Both reach the
